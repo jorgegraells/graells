@@ -114,7 +114,7 @@ export default function Hero({
           className="hero-in [--hero-delay:0.65s] mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-widest text-muted"
         >
           <span>
-            <span className="text-neon-lime">8</span> {dict.hero.statYears}
+            <span className="text-neon-lime">8+</span> {dict.hero.statYears}
           </span>
           <span className="text-white/20">/</span>
           <span>
