@@ -785,7 +785,7 @@ const es: Dictionary = {
       open: "Habilidades",
       title: "STATUS",
       playerClass: "AI Engineer & Full-Stack Developer",
-      level: "Nivel 8 · 8 años de experiencia",
+      level: "Nivel 8 · más de 8 años de experiencia",
       epithet: "De la idea al MVP en producción",
       equipmentLabel: "Herramientas",
       attributes: [
@@ -823,9 +823,9 @@ const es: Dictionary = {
   about: {
     title: "Sobre mí",
     paragraphs: [
-      "Soy desarrollador full-stack e ingeniero de IA, y llevo ocho años dedicándome a esto. Dirijo el software de inspección de vehículos de una empresa, escrito en C++ y funcionando en talleres y estaciones de varios países. Me muevo entre tres mundos que no suelen ir juntos: el software industrial, la ciberseguridad y la web moderna.",
-      "Me gusta llevar un producto de principio a fin, desde la primera idea hasta verlo funcionando en producción. Ahí es donde encaja la IA que construyo: RAG, agentes y modelos de lenguaje puestos a resolver problemas concretos del día a día de una empresa.",
-      "En lo personal, soy creativo y autodidacta: disfruto descubriendo cómo funcionan las cosas y no paro hasta entenderlas. La inteligencia artificial es lo que más me engancha ahora mismo, aprendo algo nuevo casi cada día y lo llevo a la práctica. Desde siempre me han apasionado los videojuegos, y de ahí sale el propósito que hay detrás de casi todo lo que hago: convertir la vida en un videojuego, conseguir que hasta lo más rutinario resulte divertido y motivante. Esta web es un primer ejemplo.",
+      "Llevo más de ocho años construyendo software y me muevo entre tres mundos que casi nunca se cruzan: la industria, la ciberseguridad y la inteligencia artificial. En el día a día dirijo un software de inspección de vehículos escrito en C++ que funciona en talleres y estaciones de varios países. Es código que no se puede caer, y eso enseña a construir con cuidado.",
+      "Me gusta llevar un producto de principio a fin, desde la primera idea hasta verlo funcionando en producción. La IA que hago va por ahí: RAG, agentes y modelos de lenguaje puestos a resolver cosas reales, como encontrar información en los documentos de una empresa o automatizar tareas que nadie quiere hacer. Y como sé lo fácil que es meter la pata con estas herramientas, también enseño a usarlas con cabeza: en el blog cuento lo que pasa en ciberseguridad e IA, siempre con fuentes, y en las formaciones lo llevo a los equipos de empresa.",
+      "Soy autodidacta y muy curioso: si algo me interesa, no paro hasta entender cómo funciona por dentro. Ahora mismo eso es la IA, con la que aprendo algo nuevo casi cada día. Y de los videojuegos, que me acompañan desde siempre, sale la idea que hay detrás de casi todo lo que hago: que hasta lo más rutinario pueda ser divertido y motivante, como un juego. Esta web es un primer ejemplo.",
     ],
   },
   projects: {
@@ -1025,7 +1025,7 @@ const es: Dictionary = {
       section: "Informe",
       title: "Informe",
       beforeCompany:
-        "Soy desarrollador full-stack e ingeniero de IA, y llevo ocho años dedicándome a esto. Dirijo el software de inspección de vehículos de una empresa",
+        "Soy desarrollador full-stack e ingeniero de IA, y llevo más de ocho años dedicándome a esto. Dirijo el software de inspección de vehículos de una empresa",
       afterCompany: ", escrito en C++ y funcionando en talleres y estaciones de varios países.",
       second: "Me muevo entre tres mundos que no suelen ir juntos: el software industrial, la ciberseguridad y la web moderna.",
       companyLabel: "Nombre de la empresa retirado",
@@ -1559,7 +1559,7 @@ const en: Dictionary = {
       open: "Skills",
       title: "STATUS",
       playerClass: "AI Engineer & Full-Stack Developer",
-      level: "Level 8 · 8 years of experience",
+      level: "Level 8 · 8+ years of experience",
       epithet: "From idea to MVP in production",
       equipmentLabel: "Toolbox",
       attributes: [
@@ -1597,9 +1597,9 @@ const en: Dictionary = {
   about: {
     title: "About me",
     paragraphs: [
-      "I'm a full-stack developer and AI engineer, and I've been at this for eight years. I lead the C++ vehicle inspection software of a company, running in workshops and inspection centers across several countries. I work across three worlds that don't usually mix: industrial software, cybersecurity and the modern web.",
-      "I like taking a product from start to finish, from the first idea to seeing it live in production. That's where the AI I build fits in: RAG, agents and language models put to work on the concrete, everyday problems of a company.",
-      "On a personal level, I'm creative and self-taught: I enjoy figuring out how things work and I don't stop until I really get them. Artificial intelligence is what hooks me most right now; I learn something new almost every day and put it into practice. I've loved videogames for as long as I can remember, and that's where the purpose behind almost everything I do comes from: turning life into a videogame, making even the most routine things feel fun and motivating. This site is a first example of that.",
+      "I've been building software for more than eight years, and I work across three worlds that rarely meet: industry, cybersecurity and artificial intelligence. Day to day, I lead a C++ vehicle inspection software that runs in workshops and inspection centers across several countries. It's code that can't go down, and that teaches you to build carefully.",
+      "I like taking a product from start to finish, from the first idea to seeing it run in production. That's where my AI work fits: RAG, agents and language models put to work on real things, like finding information in a company's documents or automating tasks nobody wants to do. And because I know how easy it is to get things wrong with these tools, I also teach people to use them wisely: on the blog I cover what's happening in cybersecurity and AI, always with sources, and in my training sessions I bring it to company teams.",
+      "I'm self-taught and very curious: when something interests me, I don't stop until I understand how it works inside. Right now that's AI, and I learn something new almost every day. And from video games, which have been with me forever, comes the idea behind almost everything I do: that even the most routine things can be fun and motivating, like a game. This website is a first example.",
     ],
   },
   projects: {
@@ -1799,7 +1799,7 @@ const en: Dictionary = {
       section: "Report",
       title: "Report",
       beforeCompany:
-        "I'm a full-stack developer and AI engineer, and I've been doing this for eight years. I lead the vehicle inspection software at a company",
+        "I'm a full-stack developer and AI engineer, and I've been doing this for more than eight years. I lead the vehicle inspection software at a company",
       afterCompany: ", written in C++ and running in workshops and test stations across several countries.",
       second: "I move between three worlds that don't usually meet: industrial software, cybersecurity and the modern web.",
       companyLabel: "Company name withheld",
