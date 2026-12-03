@@ -98,6 +98,11 @@ export type Dictionary = {
     by: string;
     newsBadge: string;
     empty: string;
+    /** Bloque de artículos relacionados al final de cada artículo */
+    related: string;
+    /** Botón de compartir (menú nativo del móvil o copiar enlace) */
+    share: string;
+    copied: string;
   };
   aboutPage: {
     href: string;
@@ -494,6 +499,9 @@ const es: Dictionary = {
     by: "Por",
     newsBadge: "News",
     empty: "Todavía no hay artículos publicados.",
+    related: "Sigue la historia",
+    share: "Compartir",
+    copied: "Enlace copiado",
   },
   aboutPage: {
     href: "/es/sobre-mi",
@@ -1265,6 +1273,9 @@ const en: Dictionary = {
     by: "By",
     newsBadge: "News",
     empty: "No articles published yet.",
+    related: "Keep reading",
+    share: "Share",
+    copied: "Link copied",
   },
   aboutPage: {
     href: "/en/about",

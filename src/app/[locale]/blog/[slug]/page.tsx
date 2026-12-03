@@ -22,6 +22,8 @@ import DossierTabs, { innerTabs } from "@/components/dossier/DossierTabs";
 import DossierLedger from "@/components/dossier/DossierLedger";
 import SubscribeForm from "@/components/SubscribeForm";
 import { subscribeEnabled } from "@/lib/subscribe";
+import { relatedArticles } from "@/lib/related-articles";
+import ShareButton from "@/components/blog/ShareButton";
 
 const SITE = "https://jorgegraells.com";
 
@@ -120,7 +122,9 @@ export default async function ArticlePage({
     mainEntityOfPage: `${SITE}/${locale}/blog/${slug}`,
   };
 
-  const others = getArticles(locale).filter((a) => a.slug !== slug);
+  const related = relatedArticles(article, getArticles(locale));
+  const shareLabels = { share: dict.blog.share, copied: dict.blog.copied };
+  const articleUrl = `${SITE}/${locale}/blog/${slug}`;
   const d = dict.dossier.article;
   const otherLocale: Locale = locale === "es" ? "en" : "es";
   const fmtShort = new Intl.DateTimeFormat(locale === "es" ? "es-ES" : "en-GB", {
@@ -275,42 +279,59 @@ export default async function ArticlePage({
             <Markdown figures={articleFigures(dict)}>{article.body}</Markdown>
           </div>
 
+          {/* Final: compartir, seguir leyendo lo relacionado y, después, el boletín */}
           <div className="theme-arcade">
             <hr className="mt-14 border-white/10" />
-            <Link
-              href={`/${locale}/blog`}
-              className="mt-8 inline-block font-mono text-xs uppercase tracking-widest text-neon-cyan hover:underline"
-            >
-              ← {dict.blog.back}
-            </Link>
+            <ShareButton
+              title={article.title}
+              url={articleUrl}
+              labels={shareLabels}
+              className="mt-8 rounded-full border border-neon-cyan/60 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-widest text-neon-cyan transition-colors hover:bg-neon-cyan/10"
+            />
+
+            {related.length > 0 && (
+              <section className="mt-12">
+                <h2 className="font-mono text-xs uppercase tracking-widest text-neon-pink">{dict.blog.related}</h2>
+                <ul className="mt-4 grid gap-3">
+                  {related.map((a) => (
+                    <li key={a.slug}>
+                      <Link
+                        href={`/${locale}/blog/${a.slug}`}
+                        className="hud-panel clip-corner block p-4 transition-transform hover:-translate-y-0.5 sm:p-5"
+                      >
+                        <p className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                          {a.type === "news" && <span className="text-neon-pink">● {dict.blog.newsBadge} · </span>}
+                          <time dateTime={a.published}>{fmtShort.format(new Date(a.published))}</time>
+                        </p>
+                        <p className="mt-1 font-bold leading-snug text-foreground">{a.title}</p>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {subscribeEnabled && <SubscribeForm locale={locale as Locale} dict={{ subscribe: dict.subscribe, privacy: dict.privacy }} variant="arcade" />}
 
-            {/* Otros artículos */}
-            {others.length > 0 && (
-              <div className="mt-14 grid gap-4 sm:grid-cols-2">
-                {others.slice(0, 2).map((a) => (
-                  <Link
-                    key={a.slug}
-                    href={`/${locale}/blog/${a.slug}`}
-                    className="hud-panel clip-corner p-5 transition-transform hover:-translate-y-1"
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-neon-pink">{dict.blog.readMore}</p>
-                    <p className="mt-1 font-bold leading-tight text-foreground">{a.title}</p>
-                  </Link>
-                ))}
-              </div>
-            )}
+            <Link
+              href={`/${locale}/blog`}
+              className="mt-10 inline-block font-mono text-xs uppercase tracking-widest text-neon-cyan hover:underline"
+            >
+              ← {dict.blog.back}
+            </Link>
           </div>
 
           <div className="theme-dossier">
-            {subscribeEnabled && <SubscribeForm locale={locale as Locale} dict={{ subscribe: dict.subscribe, privacy: dict.privacy }} variant="dossier" />}
-            {others.length > 0 && (
+            <p style={{ margin: "28px 0 0" }}>
+              <ShareButton title={article.title} url={articleUrl} labels={shareLabels} className="dx-btn" />
+            </p>
+            {related.length > 0 && (
               <>
                 <h2 className="dx-ledger-h">{d.related}</h2>
-                <DossierLedger articles={others.slice(0, 3)} locale={locale} dict={dict} />
+                <DossierLedger articles={related} locale={locale} dict={dict} />
               </>
             )}
+            {subscribeEnabled && <SubscribeForm locale={locale as Locale} dict={{ subscribe: dict.subscribe, privacy: dict.privacy }} variant="dossier" />}
             <div className="dx-ff dx-lab">
               <span>{d.end}</span>
               <Link href={backHref}>{article.type === "news" ? d.backNews : d.back}</Link>
