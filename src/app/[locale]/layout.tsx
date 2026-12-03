@@ -87,11 +87,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const isEs = locale === "es";
   const title = isEs
-    ? "Jorge Graells | Ingeniero de IA y Desarrollador Full-Stack"
-    : "Jorge Graells | AI Engineer & Full-Stack Developer";
+    ? "Jorge Graells | Ingeniero de software · Industria, IA y ciberseguridad"
+    : "Jorge Graells | Software engineer · Industry, AI & cybersecurity";
   const description = isEs
-    ? "Ingeniero de IA y desarrollador full-stack. IA aplicada a empresas (RAG, agentes, LLMs), formación en ciberseguridad e IA y un mundo 3D jugable."
-    : "AI engineer and full-stack developer. Applied AI for businesses (RAG, agents, LLMs), cybersecurity and AI training, and a playable 3D world.";
+    ? "Ingeniero de software especializado en industria, IA y ciberseguridad. IA aplicada a empresas (RAG, agentes, LLMs), formación en ciberseguridad e IA y un mundo 3D jugable."
+    : "Software engineer specialising in industry, AI and cybersecurity. Applied AI for businesses (RAG, agents, LLMs), cybersecurity and AI training, and a playable 3D world.";
 
   return {
     metadataBase: new URL(SITE),
@@ -157,7 +157,7 @@ export async function generateMetadata({
           url: `${SITE}/og.jpg`,
           width: 1200,
           height: 630,
-          alt: "Jorge Graells — AI Engineer & Full-Stack Developer",
+          alt: "Jorge Graells, ingeniero de software · industria, IA y ciberseguridad",
         },
       ],
     },
@@ -182,8 +182,8 @@ function buildJsonLd(locale: Locale) {
     name: "Jorge Graells",
     alternateName: "Graells",
     jobTitle: isEs
-      ? "Ingeniero de IA y Desarrollador Full-Stack"
-      : "AI Engineer & Full-Stack Developer",
+      ? "Ingeniero de software · Industria, IA y ciberseguridad"
+      : "Software engineer · Industry, AI & cybersecurity",
     description: dict.about.paragraphs[0],
     url: SITE,
     mainEntityOfPage: `${SITE}${dict.aboutPage.href}`,

@@ -18,11 +18,11 @@ export function aboutMetadata(locale: Locale): Metadata {
   const dict = getDictionary(locale);
   const isEs = locale === "es";
   const title = isEs
-    ? "Jorge Graells | Ingeniero de IA, desarrollador y formador"
-    : "Jorge Graells | AI engineer, developer and trainer";
+    ? "Jorge Graells | Ingeniero de software, IA, ciberseguridad y formación"
+    : "Jorge Graells | Software engineer, AI, cybersecurity and training";
   const description = isEs
-    ? "Quién es Jorge Graells: ingeniero de IA y desarrollador full-stack, responsable de seguridad informática y formador en ciberseguridad e IA para empresas."
-    : "Who Jorge Graells is: AI engineer and full-stack developer, IT security lead and cybersecurity and AI trainer for companies.";
+    ? "Quién es Jorge Graells: ingeniero de software especializado en industria, IA y ciberseguridad, responsable de seguridad informática y formador en ciberseguridad e IA para empresas."
+    : "Who Jorge Graells is: software engineer specialising in industry, AI and cybersecurity, IT security lead and cybersecurity and AI trainer for companies.";
   const other = getDictionary(isEs ? "en" : "es");
   return {
     title,
@@ -61,8 +61,8 @@ export default function AboutPage({ locale }: { locale: Locale }) {
       alternateName: "Graells",
       jobTitle:
         locale === "es"
-          ? "Ingeniero de IA y Desarrollador Full-Stack"
-          : "AI Engineer & Full-Stack Developer",
+          ? "Ingeniero de software · Industria, IA y ciberseguridad"
+          : "Software engineer · Industry, AI & cybersecurity",
       description: dict.about.paragraphs[0],
       image: `${SITE}${PHOTO}`,
       url: SITE,

@@ -507,7 +507,7 @@ const es: Dictionary = {
     href: "/es/sobre-mi",
     tag: "PERFIL",
     title: "Sobre mí",
-    headline: "Ingeniero de IA, desarrollador full-stack y formador en ciberseguridad e IA para empresas.",
+    headline: "Ingeniero de software especializado en industria, IA y ciberseguridad, y formador para empresas.",
     journeyTitle: "Trayectoria",
     trainingTitle: "Formaciones impartidas",
     trainingItems: [
@@ -693,7 +693,7 @@ const es: Dictionary = {
   hero: {
     greeting: "Hola, soy",
     name: "Jorge Graells",
-    role: "AI Engineer & Full-Stack Developer",
+    role: "Ingeniero de software · Industria, IA y ciberseguridad",
     tagline:
       "Pongo la inteligencia artificial a resolver problemas reales de empresa, sobre todo en industria y software regulado.",
     playable: "Mi trayectoria, en un videojuego",
@@ -784,7 +784,7 @@ const es: Dictionary = {
     status: {
       open: "Habilidades",
       title: "STATUS",
-      playerClass: "AI Engineer & Full-Stack Developer",
+      playerClass: "Ingeniero de software · Industria, IA y ciberseguridad",
       level: "Nivel 8 · más de 8 años de experiencia",
       epithet: "De la idea al MVP en producción",
       equipmentLabel: "Herramientas",
@@ -1025,7 +1025,7 @@ const es: Dictionary = {
       section: "Informe",
       title: "Informe",
       beforeCompany:
-        "Soy desarrollador full-stack e ingeniero de IA, y llevo más de ocho años dedicándome a esto. Construyo el software de inspección de vehículos de una empresa",
+        "Soy ingeniero de software y llevo más de ocho años dedicándome a esto. Construyo el software de inspección de vehículos de una empresa",
       afterCompany: ", escrito en C++ y funcionando en talleres y estaciones de varios países.",
       second: "Me muevo entre tres mundos que no suelen ir juntos: el software industrial, la ciberseguridad y la web moderna.",
       companyLabel: "Nombre de la empresa retirado",
@@ -1281,7 +1281,7 @@ const en: Dictionary = {
     href: "/en/about",
     tag: "PROFILE",
     title: "About me",
-    headline: "AI engineer, full-stack developer and cybersecurity and AI trainer for companies.",
+    headline: "Software engineer specialising in industry, AI and cybersecurity, and trainer for companies.",
     journeyTitle: "Career",
     trainingTitle: "Training delivered",
     trainingItems: [
@@ -1467,7 +1467,7 @@ const en: Dictionary = {
   hero: {
     greeting: "Hi, I'm",
     name: "Jorge Graells",
-    role: "AI Engineer & Full-Stack Developer",
+    role: "Software engineer · Industry, AI & cybersecurity",
     tagline:
       "I put artificial intelligence to work on real business problems, mostly in industry and regulated software.",
     playable: "My career, as a videogame",
@@ -1558,7 +1558,7 @@ const en: Dictionary = {
     status: {
       open: "Skills",
       title: "STATUS",
-      playerClass: "AI Engineer & Full-Stack Developer",
+      playerClass: "Software engineer · Industry, AI & cybersecurity",
       level: "Level 8 · 8+ years of experience",
       epithet: "From idea to MVP in production",
       equipmentLabel: "Toolbox",
@@ -1799,7 +1799,7 @@ const en: Dictionary = {
       section: "Report",
       title: "Report",
       beforeCompany:
-        "I'm a full-stack developer and AI engineer, and I've been doing this for more than eight years. I build the vehicle inspection software at a company",
+        "I'm a software engineer, and I've been doing this for more than eight years. I build the vehicle inspection software at a company",
       afterCompany: ", written in C++ and running in workshops and test stations across several countries.",
       second: "I move between three worlds that don't usually meet: industrial software, cybersecurity and the modern web.",
       companyLabel: "Company name withheld",

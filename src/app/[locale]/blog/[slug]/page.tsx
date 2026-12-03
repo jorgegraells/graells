@@ -114,7 +114,7 @@ export default async function ArticlePage({
       "@type": "Person",
       name: "Jorge Graells",
       url: `${SITE}${dict.aboutPage.href}`,
-      jobTitle: "AI Engineer & Full-Stack Developer",
+      jobTitle: locale === "es" ? "Ingeniero de software · Industria, IA y ciberseguridad" : "Software engineer · Industry, AI & cybersecurity",
       sameAs: sameAsProfiles,
     },
     publisher: { "@type": "Person", name: "Jorge Graells", url: SITE },

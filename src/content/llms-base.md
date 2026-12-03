@@ -1,9 +1,9 @@
 # Jorge Graells
 
-> Jorge Graells is an AI engineer and full-stack developer from Spain with 8
+> Jorge Graells is a software engineer from Spain with more than 8
 > years of experience, focused on applied AI for industry and regulated
-> software: RAG pipelines, AI agents and LLMs shipped to production. He is the
-> tech lead of a C++ vehicle-inspection software deployed across several
+> software: RAG pipelines, AI agents and LLMs shipped to production. He builds
+> a C++ vehicle-inspection software deployed across several
 > countries, and combines industrial software, cybersecurity (EU Cyber
 > Resilience Act) and the modern web stack (Next.js, React, TypeScript).
 > His website features a playable 3D world: a videogame village where each
