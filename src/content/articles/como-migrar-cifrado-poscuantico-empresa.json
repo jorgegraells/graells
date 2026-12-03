@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "updated": "2026-12-03T15:34:57.427Z",
+  "updated": "2026-12-03T15:36:47.151Z",
   "published": "2026-12-03T15:30:27.547Z",
   "topics": [
     "ciber",
@@ -9,7 +9,7 @@
   "es": {
     "slug": "como-migrar-cifrado-poscuantico-empresa",
     "title": "Cómo migrar al cifrado poscuántico: guía para empresas",
-    "description": "La migración al cifrado poscuántico no se hace de golpe: solo cambian el intercambio de claves y las firmas (RSA y curvas elípticas), parte ya está hecha y el resto va por fases, empezando por un inventario. Qué es urgente, qué plazos hay en Europa y qué hacer esta semana.",
+    "description": "Migrar al cifrado poscuántico no es cambiarlo todo de golpe. Solo hay que sustituir RSA y las curvas elípticas, que se usan para repartir claves y firmar, y una parte ya está hecha. El resto va por fases y empieza con un inventario. Te cuento qué corre prisa, qué plazos hay y por dónde empezar.",
     "seoDescription": "Cómo migrar al cifrado poscuántico: qué cambia, qué ya está hecho, plazos en Europa y EE. UU. y los primeros pasos para tu empresa.",
     "tags": [
       "cifrado poscuántico",
@@ -23,7 +23,7 @@
   "en": {
     "slug": "how-to-migrate-post-quantum-cryptography-business",
     "title": "How to migrate to post-quantum cryptography: a business guide",
-    "description": "The move to post-quantum cryptography doesn't happen in one go: only key exchange and signatures (RSA and elliptic curves) change, part of it is already done and the rest goes in phases, starting with an inventory. What's urgent, the EU and US deadlines, and what to do this week.",
+    "description": "Moving to post-quantum cryptography doesn't mean changing everything at once. Only RSA and elliptic curves need replacing, the parts used to share keys and sign, and some of it is already done. The rest goes in phases and starts with an inventory. Here's what's urgent, the deadlines and where to start.",
     "seoDescription": "How to migrate to post-quantum cryptography: what changes, what's already done, EU and US deadlines and the first steps for your company.",
     "tags": [
       "post-quantum cryptography",
