@@ -81,7 +81,7 @@ export async function POST(request: Request) {
     ...(alerts && config.lists.alerts ? [config.lists.alerts] : []),
   ];
 
-  // Un atributo booleano por tema en Brevo (TEMA_CIBER, TEMA_IA, TEMA_IOT): cada
+  // Un atributo booleano por tema en Brevo (TEMA_CIBER, TEMA_IA, TEMA_NOVEDADES, TEMA_IOT): cada
   // correo enseña a cada contacto solo los temas que tiene a true.
   const attributes = Object.fromEntries(
     TOPIC_IDS.map((id) => [TOPIC_ATTRIBUTE[id], topics.includes(id)]),

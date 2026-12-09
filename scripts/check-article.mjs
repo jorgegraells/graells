@@ -28,11 +28,11 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date ?? "")) errors.push("date debe ser AAAA-M
 
 // Temas (páginas de tema y boletín): mismos ids que src/content/topics.ts.
 // Sin temas la web lo trata como ciberseguridad, pero para publicar hay que ponerlos.
-const TOPICS = ["ciber", "ia", "iot"];
+const TOPICS = ["ciber", "ia", "novedades", "iot"];
 if (a.topics === undefined) {
-  warnings.push('falta "topics": uno o varios de ciber, ia, iot (ver docs/ARTICULOS.md)');
+  warnings.push('falta "topics": uno o varios de ciber, ia, novedades, iot (ver docs/ARTICULOS.md)');
 } else if (!Array.isArray(a.topics) || a.topics.length === 0 || !a.topics.every((t) => TOPICS.includes(t))) {
-  errors.push('"topics" debe ser una lista con uno o varios de: ciber, ia, iot');
+  errors.push('"topics" debe ser una lista con uno o varios de: ciber, ia, novedades, iot');
 } else if (new Set(a.topics).size !== a.topics.length) {
   errors.push('"topics" tiene temas repetidos');
 }

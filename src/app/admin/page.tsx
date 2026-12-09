@@ -43,6 +43,7 @@ const EMPTY_LOCALE: LocaleData = {
 const ADMIN_TOPICS: [string, string][] = [
   ["ciber", "Ciberseguridad"],
   ["ia", "IA"],
+  ["novedades", "Novedades de IA"],
   ["iot", "IoT"],
 ];
 

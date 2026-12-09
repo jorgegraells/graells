@@ -19,10 +19,10 @@ No hay correo diario (decisión de Jorge, 25 nov 2026).
   Brevo el alta con **doble confirmación**: el contacto entra en la lista solo cuando
   pulsa el enlace del correo, que lleva a `/es/suscripcion-confirmada` o `/en/subscribed`
   (noindex).
-- **Temas**: el formulario tiene tres casillas (Ciberseguridad, IA, IoT e industria),
+- **Temas**: el formulario tiene cuatro casillas (Ciberseguridad, IA, Novedades de IA, IoT e industria),
   todas marcadas salvo en la página de un tema, donde sale marcado solo ese. La API
-  valida los ids (`src/content/topics.ts`) y los manda a Brevo como tres atributos
-  booleanos del contacto: `TEMA_CIBER`, `TEMA_IA`, `TEMA_IOT`.
+  valida los ids (`src/content/topics.ts`) y los manda a Brevo como cuatro atributos
+  booleanos del contacto: `TEMA_CIBER`, `TEMA_IA`, `TEMA_NOVEDADES`, `TEMA_IOT`.
 - **Qué correos**: si existe la lista de avisos, el formulario enseña dos casillas,
   "Resumen semanal" (marcada) y "Avisos urgentes" (sin marcar, con una línea que
   explica qué es); hay que dejar al menos una. La API mete al contacto en
@@ -79,7 +79,7 @@ No hay correo diario (decisión de Jorge, 25 nov 2026).
   últimas 48 horas) o `--kind=alerts --dry --slug=<slug-es>` (cualquier artículo).
 - **Prueba de Brevo**: la prueba que llega a `NEWSLETTER_TEST_EMAIL` se pinta con los
   atributos de ese contacto. Para verla completa, ese correo tiene que estar en Brevo
-  como contacto con los tres temas a `true` (o sin ninguno, y entonces lo ve todo).
+  como contacto con los cuatro temas a `true` (o sin ninguno, y entonces lo ve todo).
 - **Privacidad**: el apartado "Boletín" de `/es/privacidad` describe todo esto.
   Si cambia algo (otro proveedor, otra frecuencia, datos nuevos), se cambia allí antes.
 
@@ -96,13 +96,14 @@ No hay correo diario (decisión de Jorge, 25 nov 2026).
    carpeta (paso 6). Apuntar el ID de cada una.
 4. **Atributos de temas** (antes de poner la web en marcha: si no existen, Brevo
    puede rechazar las altas o no guardar los temas): Contactos > Ajustes > Atributos de contacto > Añadir atributo,
-   tres veces, tipo **Booleano**, con estos nombres exactos: `TEMA_CIBER`, `TEMA_IA`,
-   `TEMA_IOT`.
+   una vez por tema, tipo **Booleano**, con estos nombres exactos: `TEMA_CIBER`, `TEMA_IA`,
+   `TEMA_NOVEDADES`, `TEMA_IOT`. Al añadir un tema nuevo, el atributo se crea ANTES de
+   desplegar la web.
 5. **Formularios para "Cambiar mis temas"** (uno por idioma): Marketing > Formularios >
    pestaña Actualización de perfil > Crear formulario. En cada uno, el correo en solo
-   lectura y los tres atributos como casillas, con su nombre en el idioma:
-   - ES: "Ciberseguridad", "IA", "IoT e industria".
-   - EN: "Cybersecurity", "AI", "IoT and industrial".
+   lectura y los cuatro atributos como casillas, con su nombre en el idioma:
+   - ES: "Ciberseguridad", "IA", "Novedades de IA", "IoT e industria".
+   - EN: "Cybersecurity", "AI", "AI releases", "IoT and industrial".
    El ID es el código de 24 caracteres que sale en la dirección al editarlo. Si no se
    crean, el enlace lleva al formulario por defecto de Brevo, que no enseña los temas.
 6. **Plantillas de confirmación** (una por idioma): Campañas > Plantillas > nueva

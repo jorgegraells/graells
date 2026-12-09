@@ -121,6 +121,11 @@ y a qué suscriptores del boletín les llega (cada uno elige sus temas).
   fugas con asistentes, claves de API de IA), ataques hechos con IA (ARTEX),
   modelos nuevos, AI Act, GEO. Un artículo de IA sin seguridad (formación,
   AI Act, GEO) lleva solo `ia`.
+- `novedades`: novedades de IA. Lanzamientos de modelos y funciones nuevas
+  (Claude, ChatGPT, Gemini, Muse, modelos abiertos...) y guías de qué IA usar
+  para qué. Es información para quien usa la IA, no de seguridad: una pieza de
+  `novedades` no lleva `ciber`, y solo lleva `ia` si además habla de
+  seguridad o normativa. Formato: ver "Novedades de IA" más abajo.
 - `iot`: IoT e industria. Dispositivos conectados (cámaras, routers, NAS,
   Android TV, equipos de supermercado), sistemas industriales OT/ICS/SCADA,
   PLC, Node-RED, energía y otras infraestructuras con sistemas de control, y
@@ -129,8 +134,39 @@ y a qué suscriptores del boletín les llega (cada uno elige sus temas).
 
 Pon todos los que apliquen, sin forzar: un fallo de un cortafuegos o una VPN es
 `ciber`, no `iot`; un ataque con IA a una planta industrial es `ciber`, `ia` e
-`iot`. Orden: `ciber`, `ia`, `iot`. El validador da error si hay un id que no
+`iot`. Orden: `ciber`, `ia`, `novedades`, `iot`. El validador da error si hay un id que no
 existe y, con `--publish`, también si falta. En el panel son las casillas "Temas" del editor.
+
+## Novedades de IA (tema `novedades`)
+
+Decisión de Jorge (dic 2026): las novedades de IA van separadas de la seguridad.
+El lector es alguien que usa o quiere usar estas herramientas y necesita saber
+qué puede hacer con lo nuevo, no un resumen de la nota de prensa.
+
+Cada lanzamiento es una noticia (`"type": "news"`, sin `alert`) con estas
+secciones, siempre en este orden y con títulos parecidos:
+
+1. Qué es y quién lo puede usar ya: gratis o de pago, en qué apps, si está en
+   España y en castellano.
+2. Qué puedes hacer con ello: dos o tres usos concretos y realistas.
+3. En qué es bueno, con la prueba (demostración pública, medición independiente
+   o lo que dice el fabricante, dejando claro cuál de las tres es).
+4. En qué no, o qué no está demostrado todavía. Esta sección no se quita nunca:
+   es lo que diferencia la pieza de un anuncio.
+5. Si merece la pena probarlo y para quién.
+
+Reglas:
+
+- Fuente primaria obligatoria (anuncio o documentación del fabricante) y, si la
+  hay, una segunda independiente. Lo que solo afirma el fabricante se atribuye
+  ("según OpenAI").
+- Los precios de estas herramientas sí se pueden citar, con su fuente: la
+  prohibición de precios de `AGENTS.md` es para los productos de Jorge.
+- Nada de "revolucionario" ni de rankings propios sin base. Las comparaciones
+  entre modelos, con mediciones enlazadas.
+- No se publica un rumor ni una filtración como lanzamiento.
+- Enlazar a la guía `/es/blog/mejores-ia-2026-comparativa-modelos` (o la que la
+  sustituya) y actualizarla cuando el lanzamiento cambie lo que dice.
 
 ## Noticias de actualidad (Google Noticias)
 

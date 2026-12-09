@@ -12,7 +12,7 @@
 //
 // Temas: cada suscriptor elige en la web qué temas recibe (ciberseguridad, IA,
 // IoT e industria) y Brevo lo guarda en tres atributos booleanos del contacto
-// (TEMA_CIBER, TEMA_IA, TEMA_IOT). Cada pieza va dentro de una condición de Brevo
+// (TEMA_CIBER, TEMA_IA, TEMA_NOVEDADES, TEMA_IOT). Cada pieza va dentro de una condición de Brevo
 // y cada contacto solo ve las de sus temas. Sintaxis ({% if contact.X == true %}):
 // https://help.brevo.com/hc/en-us/articles/360001030599--Manual-Show-or-hide-content-using-if-statements
 //
@@ -56,8 +56,8 @@ const DAILY_LIMIT_WARN = 280;
 const TEMP_PREFIX = "tmp-";
 
 // Mismos ids que src/content/topics.ts
-const TOPICS = ["ciber", "ia", "iot"];
-const ATTRIBUTE = { ciber: "TEMA_CIBER", ia: "TEMA_IA", iot: "TEMA_IOT" };
+const TOPICS = ["ciber", "ia", "novedades", "iot"];
+const ATTRIBUTE = { ciber: "TEMA_CIBER", ia: "TEMA_IA", novedades: "TEMA_NOVEDADES", iot: "TEMA_IOT" };
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(`--${name}`);
@@ -86,7 +86,7 @@ const TEXT = {
     kicker: { weekly: "Resumen semanal", alerts: "Aviso urgente" },
     news: "News",
     read: "Leer",
-    topicNames: { ciber: "Ciberseguridad", ia: "IA", iot: "IoT e industria" },
+    topicNames: { ciber: "Ciberseguridad", ia: "IA", novedades: "Novedades de IA", iot: "IoT e industria" },
     nothing: "Esta semana no he publicado nada de tus temas. Si te apetece, en el blog tienes lo demás que he escrito.",
     toBlog: "Ir al blog",
     why: "Te llega este correo porque te suscribiste en jorgegraells.com.",
@@ -114,7 +114,7 @@ const TEXT = {
     kicker: { weekly: "Weekly roundup", alerts: "Urgent alert" },
     news: "News",
     read: "Read",
-    topicNames: { ciber: "Cybersecurity", ia: "AI", iot: "IoT and industrial" },
+    topicNames: { ciber: "Cybersecurity", ia: "AI", novedades: "AI releases", iot: "IoT and industrial" },
     nothing: "I didn't publish anything on your topics this week. If you fancy it, the rest of what I wrote is on the blog.",
     toBlog: "Go to the blog",
     why: "You're getting this email because you subscribed at jorgegraells.com.",
