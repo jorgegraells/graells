@@ -199,6 +199,12 @@ Se marca **solo** si el lector tiene que hacer algo ya:
 - Un fallo que ya se está explotando en algo que usa mucha gente o muchas empresas
   (Windows, iPhone, Android, Chrome, VPN y cortafuegos populares, Exchange, vCenter,
   equipos industriales muy extendidos...) y hay parche o mitigación que aplicar.
+- Un fallo que todavía no se explota pero cumple las tres cosas a la vez: gravedad
+  máxima o casi (CVSS 9,8 o más), se puede atacar por la red sin usuario ni
+  contraseña y sin que nadie haga clic, y está en algo muy extendido (TeamViewer,
+  un navegador, una VPN o un cortafuegos populares...), con parche ya disponible.
+  Si falla una de las tres, no. El aviso dice claro que aún no hay ataques.
+  (Decisión de Jorge, dic 2026, tras el CVE-2026-125690 de TeamViewer.)
 - Un ataque grave en el que el lector puede estar afectado y tiene que actuar
   (cambiar contraseñas, revisar accesos, desconfiar de un correo concreto).
 
