@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "draft": true,
+  "type": "news",
+  "topics": [
+    "ciber"
+  ],
+  "es": {
+    "slug": "ryanair-brecha-apexx-500000-pasajeros",
+    "title": "Brecha en Ryanair: datos de 500.000 pasajeros expuestos por su proveedor de pagos APEXX",
+    "description": "Ryanair avisa de que un ataque a APEXX, su proveedor de pagos, ha expuesto nombres, contactos y localizadores de unos 500.000 pasajeros. Qué se sabe y qué hacer si vuelas con la aerolínea.",
+    "seoDescription": "Brecha de Ryanair en APEXX: 500.000 pasajeros con nombre, contacto y localizador expuestos. Qué se sabe y cómo evitar estafas con tu reserva.",
+    "tags": [
+      "ryanair",
+      "filtración de datos",
+      "phishing",
+      "proveedores"
+    ],
+    "body": "Ryanair ha avisado de que una brecha de seguridad en APEXX, la empresa externa que le procesa parte de los pagos, ha dejado expuestos datos personales de unos 500.000 pasajeros. Según recoge [BleepingComputer](https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/), la aerolínea lo comunicó este viernes 11 de diciembre.\n\nEsta noticia se irá actualizando cuando haya más datos.\n\n## Qué se sabe\n\nSegún los medios que recogen el comunicado de Ryanair, los datos expuestos son nombres, datos de contacto y localizadores de reserva. La aerolínea dice que no se han visto afectados datos de pago y que la intrusión ocurrió en los sistemas de APEXX, no en los suyos.\n\nAPEXX ha dejado de procesar pagos de Ryanair como precaución mientras se resuelve el incidente. Ryanair afirma que ha informado a las autoridades de protección de datos, que está avisando a los pasajeros afectados y que ha añadido medidas para proteger esas reservas frente a cambios no autorizados.\n\n## Qué no se sabe\n\nNi Ryanair ni APEXX han explicado cómo se produjo el acceso ni quién está detrás. Tampoco se ha dicho cuántos de los afectados son de España ni a qué fechas de reserva corresponden los datos.\n\n## Qué hacer si vuelas con Ryanair\n\nCon un nombre, un correo y un localizador alguien puede escribirte haciéndose pasar por la aerolínea de forma muy creíble, porque conoce tu viaje. Lo sensato estos días:\n\n- Desconfía de correos, SMS o mensajes de WhatsApp que hablen de tu reserva y te pidan pagar algo, confirmar la tarjeta o pulsar un enlace. Entra siempre escribiendo tú la dirección de Ryanair o desde su aplicación.\n- Revisa en tu cuenta que la reserva sigue igual: nombres, fechas, asientos y datos de contacto.\n- Si te llega el aviso de Ryanair, léelo con calma y comprueba que viene de la aerolínea antes de hacer nada de lo que pida.\n- Si ya has dado datos de la tarjeta en un enlace sospechoso, llama a tu banco para bloquearla.\n\n## Qué aprender\n\nLa brecha no está en Ryanair sino en un proveedor. Pasa cada vez más: el eslabón débil es una empresa que el cliente ni conoce. Si tienes un negocio, pregunta a tus proveedores de pagos, nóminas o atención al cliente qué datos tuyos guardan y cómo te avisarían si les entran.\n"
+  },
+  "en": {
+    "slug": "ryanair-apexx-breach-500000-passengers",
+    "title": "Ryanair breach: data of 500,000 passengers exposed via payment provider APEXX",
+    "description": "Ryanair says an attack on APEXX, its payment provider, exposed names, contact details and booking references of around 500,000 passengers. What we know and what to do if you fly with the airline.",
+    "seoDescription": "Ryanair APEXX breach: names, contact details and booking references of 500,000 passengers exposed. What we know and how to avoid booking scams.",
+    "tags": [
+      "ryanair",
+      "data breach",
+      "phishing",
+      "suppliers"
+    ],
+    "body": "Ryanair has warned that a security breach at APEXX, the third-party company that processes some of its payments, exposed the personal data of around 500,000 passengers. As reported by [BleepingComputer](https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/), the airline disclosed it on Friday 11 December.\n\nThis story will be updated as more details come out.\n\n## What we know\n\nAccording to outlets reporting Ryanair's statement, the exposed data consists of names, contact details and booking reference numbers. The airline says no payment data was affected and that the intrusion happened in APEXX's systems, not its own.\n\nAPEXX has stopped processing Ryanair payments as a precaution while the incident is resolved. Ryanair says it has informed the data protection authorities, is notifying affected passengers and has added measures to protect those bookings against unauthorised changes.\n\n## What we don't know\n\nNeither Ryanair nor APEXX has explained how the access happened or who is behind it. They have not said how many of the affected passengers are in Spain or which booking dates are involved.\n\n## What to do if you fly Ryanair\n\nWith a name, an email address and a booking reference, someone can pose as the airline very convincingly, because they know your trip. Sensible steps for the coming days:\n\n- Be wary of emails, texts or WhatsApp messages about your booking that ask you to pay something, confirm your card or click a link. Always go to Ryanair by typing the address yourself or through its app.\n- Check in your account that the booking is unchanged: names, dates, seats and contact details.\n- If you get Ryanair's notice, read it calmly and make sure it really comes from the airline before doing anything it asks.\n- If you have already entered card details on a suspicious link, call your bank to block the card.\n\n## The lesson\n\nThe breach is not at Ryanair but at a supplier. It happens more and more: the weak link is a company the customer has never heard of. If you run a business, ask your payment, payroll or customer service providers what data of yours they hold and how they would tell you if they were breached.\n"
+  }
+}
