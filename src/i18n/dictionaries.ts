@@ -185,6 +185,8 @@ export type Dictionary = {
     subtitle: string;
     empty: string;
   };
+  /** Paginación de los listados (blog, noticias y temas) */
+  pager: { label: string; newer: string; older: string; page: string; of: string };
   /** Temas del blog y del boletín. Ids y direcciones base: src/content/topics.ts */
   topics: {
     /** Etiqueta sobre el título de la página de tema */
@@ -665,6 +667,7 @@ const es: Dictionary = {
     subtitle: "Ciberseguridad e IA de actualidad: qué ha pasado, con fuentes, y qué hacer",
     empty: "Todavía no hay noticias publicadas.",
   },
+  pager: { label: "Paginación", newer: "Más recientes", older: "Ver más", page: "Página", of: "de" },
   topics: {
     tag: "TEMA",
     label: "Temas",
@@ -1447,6 +1450,7 @@ const en: Dictionary = {
     subtitle: "Cybersecurity and AI news: what happened, with sources, and what to do",
     empty: "No news published yet.",
   },
+  pager: { label: "Pagination", newer: "Newer", older: "See more", page: "Page", of: "of" },
   topics: {
     tag: "TOPIC",
     label: "Topics",

@@ -10,6 +10,8 @@ import DossierFolio from "@/components/dossier/DossierFolio";
 import DossierNewspaper from "@/components/dossier/DossierNewspaper";
 import SubscribeForm from "@/components/SubscribeForm";
 import { subscribeEnabled } from "@/lib/subscribe";
+import Pager from "@/components/blog/Pager";
+import { pageCount, pagePath, slicePage } from "@/lib/pagination";
 
 /** Página "Noticias": solo los artículos marcados como noticia, del más
  *  reciente al más antiguo. Vive en /es/noticias y /en/news (la URL de cada
@@ -19,11 +21,19 @@ const SITE = "https://jorgegraells.com";
 const NEON = ["#ff3d9a", "#22d3ee", "#a855f7", "#c6ff2e"];
 export const NEWS_PATH: Record<Locale, string> = { es: "/es/noticias", en: "/en/news" };
 
-export function newsMetadata(locale: Locale): Metadata {
+/** Noticias publicadas de un idioma, de la más reciente a la más antigua. */
+export function newsArticles(locale: Locale) {
+  return getArticles(locale)
+    .filter((a) => a.type === "news")
+    .sort((a, b) => b.published.localeCompare(a.published));
+}
+
+export function newsMetadata(locale: Locale, page = 1): Metadata {
   const isEs = locale === "es";
-  const title = isEs
-    ? "Noticias de ciberseguridad e IA | Jorge Graells"
-    : "Cybersecurity and AI news | Jorge Graells";
+  const suffix = page > 1 ? ` · ${getDictionary(locale).pager.page} ${page}` : "";
+  const title = (isEs ? "Noticias de ciberseguridad e IA" : "Cybersecurity and AI news") + suffix + " | Jorge Graells";
+  const other: Locale = isEs ? "en" : "es";
+  const path = pagePath(NEWS_PATH[locale], locale, page);
   const description = isEs
     ? "Noticias de ciberseguridad e inteligencia artificial: qué ha pasado, con fuentes oficiales, y qué deben hacer personas y empresas."
     : "Cybersecurity and artificial intelligence news: what happened, with official sources, and what people and companies should do.";
@@ -31,18 +41,19 @@ export function newsMetadata(locale: Locale): Metadata {
     title,
     description,
     alternates: {
-      canonical: NEWS_PATH[locale],
-      languages: { es: NEWS_PATH.es, en: NEWS_PATH.en },
+      canonical: path,
+      languages: { [locale]: path, [other]: pagePath(NEWS_PATH[other], other, page) },
     },
-    openGraph: { title, description, url: `${SITE}${NEWS_PATH[locale]}`, type: "website", images: [`${SITE}/og.jpg`] },
+    openGraph: { title, description, url: `${SITE}${path}`, type: "website", images: [`${SITE}/og.jpg`] },
   };
 }
 
-export default function NewsIndex({ locale }: { locale: Locale }) {
+export default function NewsIndex({ locale, page = 1 }: { locale: Locale; page?: number }) {
   const dict = getDictionary(locale);
-  const news = getArticles(locale)
-    .filter((a) => a.type === "news")
-    .sort((a, b) => b.published.localeCompare(a.published));
+  const all = newsArticles(locale);
+  const pages = pageCount(all.length);
+  const news = slicePage(all, page);
+  const otherLocale: Locale = locale === "es" ? "en" : "es";
 
   return (
     <main className="flex-1">
@@ -68,6 +79,7 @@ export default function NewsIndex({ locale }: { locale: Locale }) {
             ))}
           </div>
         )}
+        <Pager base={NEWS_PATH[locale]} locale={locale} page={page} pages={pages} dict={dict} variant="arcade" />
         {subscribeEnabled && (
           <div className="mx-auto max-w-3xl">
             <SubscribeForm locale={locale} dict={{ subscribe: dict.subscribe, privacy: { href: dict.privacy.href, title: dict.privacy.title } }} variant="arcade" />
@@ -83,11 +95,11 @@ export default function NewsIndex({ locale }: { locale: Locale }) {
             locale={locale}
             dict={dict}
             tabs={innerTabs(locale, dict, "news")}
-            localeHref={NEWS_PATH[locale === "es" ? "en" : "es"]}
+            localeHref={pagePath(NEWS_PATH[otherLocale], otherLocale, page)}
           />
           <DossierFolio
             head={`${dict.dossier.file} · ${dict.dossier.ledger.newsSection}`}
-            folio={`${news.length} ${dict.dossier.ledger.entries}`}
+            folio={`${all.length} ${dict.dossier.ledger.entries}`}
             foot={dict.dossier.ledger.footer}
           >
             <p className="dx-h1" role="heading" aria-level={1}>{dict.news.title}</p>
@@ -97,6 +109,7 @@ export default function NewsIndex({ locale }: { locale: Locale }) {
             {subscribeEnabled && <SubscribeForm locale={locale} dict={{ subscribe: dict.subscribe, privacy: { href: dict.privacy.href, title: dict.privacy.title } }} variant="dossier" />}
           </DossierFolio>
           {news.length > 0 && <DossierNewspaper articles={news} locale={locale} dict={dict} />}
+          <Pager base={NEWS_PATH[locale]} locale={locale} page={page} pages={pages} dict={dict} variant="dossier" />
         </div>
       </div>
     </main>

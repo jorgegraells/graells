@@ -13,16 +13,26 @@ export const alt = "Jorge Graells";
 /** Geist en negrita (la tipografía de la web) desde Google Fonts. Sin agente
  *  de usuario, Google sirve TTF, que es lo que admite ImageResponse. Si la
  *  descarga falla, la imagen se genera igual con la fuente por defecto. */
-async function loadBoldFont(): Promise<ArrayBuffer | null> {
+async function fetchBoldFont(): Promise<ArrayBuffer | null> {
   try {
-    const css = await (
-      await fetch("https://fonts.googleapis.com/css2?family=Geist:wght@800")
-    ).text();
+    const cssRes = await fetch("https://fonts.googleapis.com/css2?family=Geist:wght@800");
+    if (!cssRes.ok) return null;
+    const css = await cssRes.text();
     const url = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1];
-    return url ? await (await fetch(url)).arrayBuffer() : null;
+    if (!url) return null;
+    const fontRes = await fetch(url);
+    // Una respuesta de error (límite de peticiones, 5xx) no es una fuente: sin
+    // esta comprobación ImageResponse revienta y tumba el build entero.
+    return fontRes.ok ? await fontRes.arrayBuffer() : null;
   } catch {
     return null;
   }
+}
+
+// Una sola descarga por proceso de build, no una por artículo.
+let boldFont: Promise<ArrayBuffer | null> | undefined;
+function loadBoldFont(): Promise<ArrayBuffer | null> {
+  return (boldFont ??= fetchBoldFont());
 }
 
 export function generateStaticParams() {
