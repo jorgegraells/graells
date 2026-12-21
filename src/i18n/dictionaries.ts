@@ -55,6 +55,16 @@ export type PolicyDoc = {
   contact: string;
 };
 
+/** Recortes del diccionario para componentes de cliente: lo que se les pasa viaja
+ *  serializado dentro de cada página, así que solo reciben lo que usan. */
+export type NavDict = {
+  nav: Dictionary["nav"];
+  theme: Dictionary["theme"];
+  aboutHref: string;
+  newsletterHref: string;
+};
+export type WorldDict = Pick<Dictionary, "world" | "projects" | "journey" | "contact">;
+
 export type Dictionary = {
   nav: {
     about: string;

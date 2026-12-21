@@ -12,7 +12,7 @@ import {
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "framer-motion";
-import type { Dictionary, Locale, Project } from "@/i18n/dictionaries";
+import type { WorldDict, Locale, Project } from "@/i18n/dictionaries";
 import { siteLinks } from "@/i18n/dictionaries";
 import {
   ELDER_COLOR,
@@ -147,7 +147,7 @@ function Welcome({
   onStart,
   onPlain,
 }: {
-  dict: Dictionary;
+  dict: WorldDict;
   touch: boolean;
   low: boolean;
   onStart: () => void;
@@ -224,7 +224,7 @@ function StatusPanel({
   dict,
   onClose,
 }: {
-  dict: Dictionary;
+  dict: WorldDict;
   onClose: () => void;
 }) {
   const dialogRef = useDialogFocus();
@@ -377,7 +377,7 @@ function TalkPanel({
   color: string;
   lines: string[];
   links?: PanelLink[];
-  dict: Dictionary;
+  dict: WorldDict;
   touch: boolean;
   onClose: () => void;
   onLastLine?: () => void;
@@ -542,7 +542,7 @@ function LinksPanel({
   color: string;
   intro?: string;
   groups: LinkGroup[];
-  dict: Dictionary;
+  dict: WorldDict;
   touch: boolean;
   onClose: () => void;
 }) {
@@ -658,7 +658,7 @@ export default function World({
   board,
 }: {
   locale: Locale;
-  dict: Dictionary;
+  dict: WorldDict;
   board: BoardItem[];
 }) {
   const [panel, setPanel] = useState<Panel | null>(null);

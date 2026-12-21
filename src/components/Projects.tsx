@@ -8,7 +8,7 @@ import SectionHead from "@/components/SectionHead";
 // Color neón por tarjeta (selector de niveles)
 const NEON = ["#22d3ee", "#a855f7", "#ff3d9a", "#c6ff2e", "#38bdf8", "#fb7185"];
 
-export default function Projects({ dict }: { dict: Dictionary }) {
+export default function Projects({ dict }: { dict: Pick<Dictionary, "projects"> }) {
   return (
     <Section id="projects">
       <SectionHead index="02" tag="LEVEL SELECT" title={dict.projects.title} />

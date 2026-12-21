@@ -40,7 +40,7 @@ export default function DossierTabs({
         <LocaleSwitch to={otherLocale} fallback={localeHref ?? `/${otherLocale}`} className="dx-tool" ariaLabel={t.switchLocale}>
           {otherLocale}
         </LocaleSwitch>
-        <ThemeToggle to="arcade" dict={dict} className="dx-tool" />
+        <ThemeToggle to="arcade" dict={{ theme: dict.theme }} className="dx-tool" />
       </div>
     </nav>
   );

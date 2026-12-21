@@ -12,7 +12,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
 import { OutlineEffect } from "three/examples/jsm/effects/OutlineEffect.js";
-import type { Dictionary, Project } from "@/i18n/dictionaries";
+import type { WorldDict, Project } from "@/i18n/dictionaries";
 import { VILLAGE_COLORS, type MoveInput, type WorldTheme } from "./constants";
 import {
   Block,
@@ -1707,7 +1707,7 @@ function ThemeButton({
   drag,
   onPress,
 }: {
-  dict: Dictionary;
+  dict: WorldDict;
   touch: boolean;
   paused: boolean;
   drag: DragState;
@@ -2335,7 +2335,7 @@ function RecommendedLibrary({
   drag,
   onLibrary,
 }: {
-  dict: Dictionary;
+  dict: WorldDict;
   touch: boolean;
   paused: boolean;
   drag: DragState;
@@ -2647,7 +2647,7 @@ function Funko({ color, position }: { color: string; position: [number, number, 
 
 /** Zona friki visitable: pósters, tira LED, rincón gaming con sofá y TV,
  *  escritorio con PC, funkos, cartas de Pokémon y puf. */
-function GeekDen({ dict }: { dict: Dictionary }) {
+function GeekDen({ dict }: { dict: WorldDict }) {
   const style = useWorldStyle();
   const flat = style === "blocky";
   const posters = usePosterTextures();
@@ -4059,7 +4059,7 @@ function Village({
   layout,
 }: {
   projects: Project[];
-  dict: Dictionary;
+  dict: WorldDict;
   touch: boolean;
   visited: string[];
   drag: DragState;
@@ -4137,7 +4137,7 @@ export default function WorldCanvas({
   reportNear,
   externalMove,
 }: {
-  dict: Dictionary;
+  dict: WorldDict;
   touch: boolean;
   low: boolean;
   paused: boolean;

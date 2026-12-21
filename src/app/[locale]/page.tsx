@@ -27,10 +27,10 @@ export default async function Home({
     <main className="flex-1">
       <div className="theme-arcade">
         <Nav locale={locale} dict={dict} themeToggle />
-        <Hero locale={locale} dict={dict} />
+        <Hero locale={locale} dict={{ hero: dict.hero }} />
         <About dict={dict} />
-        <Projects dict={dict} />
-        <Skills dict={dict} />
+        <Projects dict={{ projects: dict.projects }} />
+        <Skills dict={{ skills: dict.skills }} />
         <Journey dict={dict} />
         <TrainingTeaser locale={locale} dict={dict} />
         <BlogTeaser locale={locale} dict={dict} />

@@ -10,7 +10,7 @@ export default function ThemeToggle({
   className,
 }: {
   to: Theme;
-  dict: Dictionary;
+  dict: Pick<Dictionary, "theme">;
   className?: string;
 }) {
   const label = to === "dossier" ? dict.theme.toLight : dict.theme.toDark;

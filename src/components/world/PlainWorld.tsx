@@ -1,4 +1,4 @@
-import type { Dictionary, Locale } from "@/i18n/dictionaries";
+import type { WorldDict, Locale } from "@/i18n/dictionaries";
 import { siteLinks } from "@/i18n/dictionaries";
 
 /** Una entrada del tablón del pueblo: lo último publicado en la web. */
@@ -16,7 +16,7 @@ export default function PlainWorld({
   locale,
   board,
 }: {
-  dict: Dictionary;
+  dict: WorldDict;
   locale: Locale;
   board: BoardItem[];
 }) {

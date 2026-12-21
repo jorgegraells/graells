@@ -52,7 +52,7 @@ export default function TopicIndex({ locale, id }: { locale: Locale; id: TopicId
     .sort((a, b) => b.published.localeCompare(a.published));
   const others = TOPIC_IDS.filter((x) => x !== id);
   const feedHref = topicFeedPath(locale, id);
-  const subscribeDict = { subscribe: dict.subscribe, privacy: dict.privacy };
+  const subscribeDict = { subscribe: dict.subscribe, privacy: { href: dict.privacy.href, title: dict.privacy.title } };
 
   return (
     <main className="flex-1">

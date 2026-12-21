@@ -41,7 +41,7 @@ export default function NewsletterPage({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const t = dict.newsletterPage;
   const altHref = getDictionary(other(locale)).newsletterPage.href;
-  const subscribeDict = { subscribe: dict.subscribe, privacy: dict.privacy };
+  const subscribeDict = { subscribe: dict.subscribe, privacy: { href: dict.privacy.href, title: dict.privacy.title } };
   const kinds = [
     { title: t.weeklyTitle, text: t.weeklyText },
     ...(subscribeOptions.alerts ? [{ title: t.alertsTitle, text: t.alertsText }] : []),

@@ -70,7 +70,7 @@ export default function NewsIndex({ locale }: { locale: Locale }) {
         )}
         {subscribeEnabled && (
           <div className="mx-auto max-w-3xl">
-            <SubscribeForm locale={locale} dict={{ subscribe: dict.subscribe, privacy: dict.privacy }} variant="arcade" />
+            <SubscribeForm locale={locale} dict={{ subscribe: dict.subscribe, privacy: { href: dict.privacy.href, title: dict.privacy.title } }} variant="arcade" />
           </div>
         )}
       </section>
@@ -94,7 +94,7 @@ export default function NewsIndex({ locale }: { locale: Locale }) {
             <p className="dx-resumen">{dict.news.subtitle}</p>
             <TopicLinks locale={locale} dict={dict} variant="dossier" />
             {news.length === 0 && <p>{dict.news.empty}</p>}
-            {subscribeEnabled && <SubscribeForm locale={locale} dict={{ subscribe: dict.subscribe, privacy: dict.privacy }} variant="dossier" />}
+            {subscribeEnabled && <SubscribeForm locale={locale} dict={{ subscribe: dict.subscribe, privacy: { href: dict.privacy.href, title: dict.privacy.title } }} variant="dossier" />}
           </DossierFolio>
           {news.length > 0 && <DossierNewspaper articles={news} locale={locale} dict={dict} />}
         </div>

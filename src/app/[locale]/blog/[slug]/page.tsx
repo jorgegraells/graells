@@ -311,7 +311,7 @@ export default async function ArticlePage({
               </section>
             )}
 
-            {subscribeEnabled && <SubscribeForm locale={locale as Locale} dict={{ subscribe: dict.subscribe, privacy: dict.privacy }} variant="arcade" />}
+            {subscribeEnabled && <SubscribeForm locale={locale as Locale} dict={{ subscribe: dict.subscribe, privacy: { href: dict.privacy.href, title: dict.privacy.title } }} variant="arcade" />}
 
             <Link
               href={`/${locale}/blog`}
@@ -331,7 +331,7 @@ export default async function ArticlePage({
                 <DossierLedger articles={related} locale={locale} dict={dict} />
               </>
             )}
-            {subscribeEnabled && <SubscribeForm locale={locale as Locale} dict={{ subscribe: dict.subscribe, privacy: dict.privacy }} variant="dossier" />}
+            {subscribeEnabled && <SubscribeForm locale={locale as Locale} dict={{ subscribe: dict.subscribe, privacy: { href: dict.privacy.href, title: dict.privacy.title } }} variant="dossier" />}
             <div className="dx-ff dx-lab">
               <span>{d.end}</span>
               <Link href={backHref}>{article.type === "news" ? d.backNews : d.back}</Link>

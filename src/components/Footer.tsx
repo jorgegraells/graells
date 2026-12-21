@@ -7,7 +7,7 @@ import { subscribeEnabled } from "@/lib/subscribe";
 export default function Footer({ dict, subscribe }: { dict: Dictionary; subscribe?: Locale }) {
   return (
     <footer className="border-t border-neon-violet/15 py-8 text-center font-mono text-xs text-muted">
-      {subscribe && subscribeEnabled && <SubscribeForm locale={subscribe} dict={{ subscribe: dict.subscribe, privacy: dict.privacy }} variant="arcade" compact />}
+      {subscribe && subscribeEnabled && <SubscribeForm locale={subscribe} dict={{ subscribe: dict.subscribe, privacy: { href: dict.privacy.href, title: dict.privacy.title } }} variant="arcade" compact />}
       <p>
         <span className="text-neon-cyan">◆</span> © {new Date().getFullYear()}{" "}
         Jorge Graells · {dict.footer.rights}

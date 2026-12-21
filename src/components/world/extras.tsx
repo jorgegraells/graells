@@ -7,7 +7,7 @@ import { useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
-import type { Dictionary } from "@/i18n/dictionaries";
+import type { WorldDict } from "@/i18n/dictionaries";
 import {
   Block,
   useInteractable,
@@ -82,7 +82,7 @@ export function Elder({
   drag,
   onUse,
 }: {
-  dict: Dictionary;
+  dict: WorldDict;
   touch: boolean;
   drag: { dist: number };
   onUse: () => void;
@@ -180,7 +180,7 @@ export function Mailbox({
   drag,
   onUse,
 }: {
-  dict: Dictionary;
+  dict: WorldDict;
   touch: boolean;
   drag: { dist: number };
   onUse: () => void;
@@ -248,7 +248,7 @@ export function Noticeboard({
   drag,
   onUse,
 }: {
-  dict: Dictionary;
+  dict: WorldDict;
   touch: boolean;
   drag: { dist: number };
   onUse: () => void;

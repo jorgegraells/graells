@@ -20,7 +20,7 @@ export default function Hero({
   dict,
 }: {
   locale: Locale;
-  dict: Dictionary;
+  dict: Pick<Dictionary, "hero">;
 }) {
   const holoRef = useRef<HTMLDivElement>(null);
 

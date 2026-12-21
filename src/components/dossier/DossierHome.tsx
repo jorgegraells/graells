@@ -270,7 +270,7 @@ export default function DossierHome({ locale, dict }: { locale: Locale; dict: Di
               </a>
             ))}
           </p>
-          {subscribeEnabled && <SubscribeForm locale={locale} dict={{ subscribe: dict.subscribe, privacy: dict.privacy }} variant="dossier" compact />}
+          {subscribeEnabled && <SubscribeForm locale={locale} dict={{ subscribe: dict.subscribe, privacy: { href: dict.privacy.href, title: dict.privacy.title } }} variant="dossier" compact />}
           <p className="dx-lab dx-social">
             <Link href={dict.newsletterPage.href}>{dict.nav.newsletter}</Link>
             <Link href={dict.editorial.href}>{dict.editorial.title}</Link>

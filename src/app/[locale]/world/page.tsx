@@ -45,6 +45,8 @@ export default async function WorldPage({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const dict = getDictionary(locale);
+  // World es de cliente: solo le llegan las partes del diccionario que usa.
+  const worldDict = { world: dict.world, projects: dict.projects, journey: dict.journey, contact: dict.contact };
 
   // Lo último de la web para el tablón de la plaza
   const articles = getArticles(locale);
@@ -67,9 +69,9 @@ export default async function WorldPage({
       <h1 className="sr-only">{dict.world.title}</h1>
       {/* Lo mismo en texto: para lectores de pantalla, buscadores y teclado */}
       <div id="world-plain-copy" className="sr-only focus-within:not-sr-only focus-within:fixed focus-within:inset-0 focus-within:z-50 focus-within:overflow-y-auto focus-within:bg-[#0b0d18]">
-        <PlainWorld dict={dict} locale={locale} board={board} />
+        <PlainWorld dict={worldDict} locale={locale} board={board} />
       </div>
-      <World locale={locale} dict={dict} board={board} />
+      <World locale={locale} dict={worldDict} board={board} />
     </>
   );
 }

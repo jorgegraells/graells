@@ -8,7 +8,7 @@ import SectionHead from "@/components/SectionHead";
 const NEON = ["#22d3ee", "#a855f7", "#ff3d9a", "#c6ff2e", "#38bdf8"];
 const LEVEL = [96, 92, 90, 88, 94];
 
-export default function Skills({ dict }: { dict: Dictionary }) {
+export default function Skills({ dict }: { dict: Pick<Dictionary, "skills"> }) {
   return (
     <Section id="skills">
       <SectionHead index="03" tag="STATS" title={dict.skills.title} />
