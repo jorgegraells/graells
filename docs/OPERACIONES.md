@@ -36,3 +36,12 @@
 - Para probar en su móvil (misma WiFi): `http://192.168.1.90:3000/es/world`.
 - Preview con pestaña oculta: rAF congelado → física/animaciones no avanzan y
   las capturas pueden fallar. No es un bug de la app.
+
+## Qué commits despliegan
+
+Vercel pregunta a `scripts/vercel-ignore.mjs` (vía `ignoreCommand` en `vercel.json`)
+antes de cada despliegue. No despliega si el cambio solo toca `docs/`, `scripts/`
+o artículos que son borrador antes y después: el panel `/admin` los lee de GitHub,
+no del despliegue. Cada despliegue vacía la caché de Vercel y gasta lecturas de
+ISR y minutos de build, así que los borradores no deben lanzar uno. Publicar,
+actualizar o despublicar un artículo sí despliega.
