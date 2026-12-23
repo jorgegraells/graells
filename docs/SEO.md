@@ -93,8 +93,9 @@ panel o una rutina). Las rutinas no tienen que hacer nada.
   IndexNow. También valida los artículos publicados que han cambiado. Si algo
   falla, GitHub avisa a Jorge por correo.
 - **Google** (`scripts/index-bot.mjs`, en el PC de Jorge, cada hora): compara con
-  `origin/main` y pulsa "Solicitar indexación" en lo cambiado, aunque ya esté en
-  Google. Solo funciona con el PC encendido; lo pendiente se hace al encenderlo.
+  `origin/main` y pulsa "Solicitar indexación" en lo que Google no tiene y, con
+  el cupo que sobre, en lo cambiado. Solo funciona con el PC encendido; lo
+  pendiente se hace al encenderlo.
 - **Qué URLs**: `scripts/lib/changed-urls.mjs` traduce archivos a páginas. Los
   borradores no cuentan. Si se añade una sección nueva con ruta distinta en cada
   idioma, hay que añadirla ahí.
@@ -142,8 +143,7 @@ una notificación al móvil de Jorge con esos enlaces.
 `scripts/index-bot.mjs` pulsa "Solicitar indexación" por Jorge. Abre Search
 Console en un Chrome propio (perfil aparte en
 `%USERPROFILE%\.jorgegraells-indexbot`, con la sesión de Google de Jorge),
-inspecciona cada página pública (los artículos más nuevos primero) y, si Google
-no la tiene, pide la indexación. No usa la cuenta de servicio ni dependencias:
+inspecciona las páginas públicas y, si Google no las tiene, pide la indexación. No usa la cuenta de servicio ni dependencias:
 habla con Chrome por CDP.
 
 ```bash
@@ -156,9 +156,14 @@ node scripts/index-bot.mjs https://jorgegraells.com/es/blog/x   # solo esa URL
 - Corre cada hora en el PC de Jorge con la tarea programada de Windows
   "jorgegraells - indexacion" (o al encender si estaba apagado). Si no hay
   trabajo, sale sin abrir Chrome.
-- Máximo 10 solicitudes al día (Google da unas 10-12). Lo cambiado va primero.
-  Recuerda lo hecho en `state.json`: salvo que haya cambiado, no vuelve a mirar
-  una página indexada en 7 días ni a pedir una ya solicitada en 3.
+- Máximo 10 solicitudes al día (Google da unas 10-12). El orden está en
+  `scripts/lib/index-queue.mjs` (decisión de Jorge, 23 dic 2026): primero lo que
+  Google no tiene, alternando lo más nuevo con lo que más lleva esperando; luego
+  lo ya indexado que ha cambiado; al final, las comprobaciones de rutina.
+- Recuerda lo hecho en `state.json`: salvo que haya cambiado, no vuelve a mirar
+  una página indexada en 7 días. Una que no está en Google no se vuelve a pedir
+  en 3 días aunque cambie. Si una página no tiene `indexedAt`, primero la mira y
+  solo gasta cupo si de verdad falta.
 - Si sale un captcha o se agota la cuota, **para** (sale con código 2) y deja
   el resto para el día siguiente. No intenta saltarse el captcha.
 - Registro en `log.txt` y capturas de pantalla de cada fallo en esa carpeta.

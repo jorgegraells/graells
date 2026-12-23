@@ -1,6 +1,7 @@
 // Bot de indexación: abre Search Console en un Chrome propio (perfil aparte,
 // con la sesión de Google de Jorge) y pulsa "Solicitar indexación" en las
-// páginas que Google aún no tiene y en las que han cambiado desde la última vez.
+// páginas que Google aún no tiene y, con el cupo que sobre, en las que han
+// cambiado desde la última vez. El orden lo decide scripts/lib/index-queue.mjs.
 // Sin dependencias: habla con Chrome por CDP. Mira lo que hay en origin/main, no
 // la copia local, y si no hay trabajo ni abre Chrome: se puede lanzar cada hora.
 //
@@ -19,6 +20,7 @@ import os from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { changedBetween, git, publishedArticleUrls } from "./lib/changed-urls.mjs";
+import { buildQueue } from "./lib/index-queue.mjs";
 
 const ORIGIN = "https://jorgegraells.com";
 // El resumen de la propiedad: tiene arriba la caja "Inspecciona cualquier URL".
@@ -32,10 +34,6 @@ const PROFILE = path.join(HOME, "chrome");
 const STATE_FILE = path.join(HOME, "state.json");
 const LOG_FILE = path.join(HOME, "log.txt");
 const MAX_REQUESTS = 10; // Google deja unas 10-12 solicitudes al día por propiedad
-const DAY = 86_400_000;
-const RECHECK_INDEXED = 7 * DAY;
-const RECHECK_REQUESTED = 3 * DAY;
-const RETRY_AFTER_ERROR = DAY / 4;
 const SETTLE = "5 minutes ago"; // lo que se acaba de subir aún se está desplegando
 
 const args = process.argv.slice(2);
@@ -125,17 +123,6 @@ function candidateUrls(ref) {
 
 const state = fs.existsSync(STATE_FILE) ? JSON.parse(fs.readFileSync(STATE_FILE, "utf8")) : {};
 const saveState = () => fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 2));
-
-function skipReason(url) {
-  if (only.length) return null;
-  const s = state[url] ?? {};
-  const now = Date.now();
-  if (s.errorAt && now - Date.parse(s.errorAt) < RETRY_AFTER_ERROR) return "falló hace poco";
-  if (s.changedAt) return null;
-  if (s.indexedAt && now - Date.parse(s.indexedAt) < RECHECK_INDEXED) return "indexada";
-  if (s.requestedAt && now - Date.parse(s.requestedAt) < RECHECK_REQUESTED) return "ya solicitada";
-  return null;
-}
 
 // Apunta como cambiadas las páginas tocadas desde la última pasada. La primera vez
 // solo guarda el punto de partida: lo anterior ya se pidió en su día.
@@ -436,7 +423,7 @@ async function processUrl(url, canRequest, force) {
     const dismiss = await findButton(DISMISS_BUTTON);
     if (dismiss) await click(dismiss);
   }
-  return { status: outcome ?? "error", detail: outcome ? undefined : "la solicitud no se ha confirmado" };
+  return { status: outcome ?? "error", verdict, detail: outcome ? undefined : "la solicitud no se ha confirmado" };
 }
 
 // ---- Pasada ----
@@ -444,11 +431,8 @@ async function processUrl(url, canRequest, force) {
 const head = only.length ? "" : settledCommit();
 if (head) markChanges(head);
 
-// Lo que ha cambiado va primero: es lo que Google tiene desactualizado
 const candidates = candidateUrls(head);
-const queue = candidates
-  .filter((url) => !skipReason(url))
-  .sort((a, b) => Number(Boolean(state[b]?.changedAt)) - Number(Boolean(state[a]?.changedAt)));
+const queue = only.length ? candidates : buildQueue(candidates, state);
 const quotaLeft = () => DRY || only.length || requestsToday().count < MAX_REQUESTS;
 if (!queue.length || !quotaLeft()) {
   saveState();
@@ -470,7 +454,9 @@ try {
       log("Cupo de solicitudes de hoy agotado: sigo mañana.");
       break;
     }
-    const force = FORCE || Boolean(state[url]?.changedAt);
+    // Un cambio solo gasta cupo si consta que Google ya la tiene. Si no consta,
+    // primero se mira: si resulta que está, el cambio se pide en la siguiente pasada
+    const force = FORCE || Boolean(state[url]?.indexedAt && state[url]?.changedAt);
     const r = await processUrl(url, !DRY, force);
     const now = new Date().toISOString();
     if (r.status === "indexed") {
@@ -482,11 +468,14 @@ try {
       summary.requested.push(url);
       requestsToday().count++;
       state[url] = { ...state[url], requestedAt: now };
+      if (r.verdict === "indexed") state[url].indexedAt = now;
+      else delete state[url].indexedAt;
       delete state[url].changedAt;
       delete state[url].errorAt;
-      log(`  → ${url} indexación solicitada${force ? " (ha cambiado)" : ""}`);
+      log(`  → ${url} indexación solicitada (${r.verdict === "indexed" ? "ha cambiado" : "no estaba en Google"})`);
     } else if (r.status === "missing") {
       summary.missing.push(url);
+      if (state[url]) delete state[url].indexedAt;
       log(`  · ${url} no está en Google${DRY ? "" : " (cupo de hoy agotado)"}`);
     } else if (r.status === "quota" || r.status === "captcha") {
       log(
