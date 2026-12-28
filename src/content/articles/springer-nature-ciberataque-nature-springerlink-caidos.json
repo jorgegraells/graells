@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-28",
+  "updated": "2026-12-28T13:30:00.000Z",
+  "type": "news",
+  "topics": [
+    "ciber"
+  ],
+  "draft": true,
+  "es": {
+    "slug": "springer-nature-ciberataque-nature-springerlink-caidos",
+    "title": "Ciberataque a Springer Nature: Nature y SpringerLink, fuera de servicio",
+    "description": "La editorial científica Springer Nature ha desconectado parte de sus sistemas y plataformas tras detectar un ciberataque en Nochebuena. Qué se sabe, qué no y qué deben vigilar investigadores y universidades.",
+    "seoDescription": "Springer Nature desconecta Nature, SpringerLink y otras plataformas tras un ciberataque detectado el 24 de diciembre. Qué se sabe y qué hacer.",
+    "tags": [
+      "springer nature",
+      "ciberataque",
+      "universidades",
+      "phishing",
+      "ciberseguridad"
+    ],
+    "body": "Springer Nature, una de las mayores editoriales científicas del mundo, ha desconectado parte de sus sistemas y plataformas digitales mientras investiga un ciberataque que detectó el 24 de diciembre, según recoge [BleepingComputer](https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/). Entre lo que no funciona están la web de la revista Nature y SpringerLink, donde investigadores y bibliotecas universitarias consultan artículos y libros.\n\nLa empresa no ha dado fecha para recuperar el servicio. Actualizaré la noticia cuando haya datos nuevos.\n\n## Qué se sabe\n\nSpringer Nature asegura que, por ahora, no tiene pruebas de que los datos de sus clientes se hayan visto afectados. Ha suspendido sistemas de forma preventiva por seguridad mientras investiga.\n\n## Qué no se sabe\n\nLa editorial no ha explicado qué tipo de ataque ha sufrido ni si los atacantes se han llevado información. Tampoco ha dicho nada concreto sobre los manuscritos sin publicar ni las revisiones por pares que pasan por sus sistemas. Ningún grupo se ha atribuido el ataque y la empresa no ha señalado a nadie.\n\n## Qué hacer si eres investigador o trabajas en una universidad\n\n- Desconfía de correos que digan venir de Springer Nature o de una de sus revistas y te pidan iniciar sesión, \"verificar\" tu cuenta o pagar algo para seguir con un envío. Tras un ataque así es normal que lleguen imitaciones.\n- Si tienes un artículo en revisión, espera a que la editorial comunique por sus canales oficiales cómo sigue el proceso, en vez de responder a mensajes que no esperabas.\n- Si usas la misma contraseña en tu cuenta de Springer Nature y en otros servicios, cámbiala en esos otros servicios.\n\n## Qué aprender\n\nUna sola editorial concentra el acceso a miles de revistas, y cuando cae se paran a la vez la consulta y los envíos de investigadores de medio mundo. Para cualquier organización que dependa de un proveedor así, conviene saber de antemano qué hará si ese servicio desaparece unos días."
+  },
+  "en": {
+    "slug": "springer-nature-cyberattack-nature-springerlink-down",
+    "title": "Springer Nature cyberattack: Nature and SpringerLink go offline",
+    "description": "Academic publisher Springer Nature has taken some systems and platforms offline after detecting a cyberattack on Christmas Eve. What we know, what we don't, and what researchers and universities should watch for.",
+    "seoDescription": "Springer Nature takes Nature, SpringerLink and other platforms offline after a cyberattack detected on 24 December. What we know and what to do.",
+    "tags": [
+      "springer nature",
+      "cyberattack",
+      "universities",
+      "phishing",
+      "cybersecurity"
+    ],
+    "body": "Springer Nature, one of the world's largest academic publishers, has taken some of its systems and digital platforms offline while it investigates a cyberattack detected on 24 December, as reported by [BleepingComputer](https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/). The Nature journal website and SpringerLink, where researchers and university libraries read papers and books, are among the services down.\n\nThe company has not said when service will be back. I'll update this story when there is new information.\n\n## What we know\n\nSpringer Nature says that, for now, it has no evidence that customer data has been affected. It has suspended systems as a precaution while it investigates.\n\n## What we don't know\n\nThe publisher has not said what kind of attack it suffered or whether the attackers took any data. It has also said nothing specific about unpublished manuscripts or the peer reviews that go through its systems. No group has claimed the attack and the company has not blamed anyone.\n\n## What to do if you are a researcher or work at a university\n\n- Be wary of emails claiming to come from Springer Nature or one of its journals that ask you to log in, \"verify\" your account or pay to keep a submission moving. Fakes are common after an attack like this.\n- If you have a paper under review, wait for the publisher to explain through its official channels how the process continues, rather than replying to messages you weren't expecting.\n- If you use the same password for your Springer Nature account and other services, change it on those other services.\n\n## What to learn\n\nA single publisher handles access to thousands of journals, and when it goes down, reading and submissions stop at once for researchers around the world. Any organisation that relies on a provider like this should know in advance what it will do if that service disappears for a few days."
+  }
+}
